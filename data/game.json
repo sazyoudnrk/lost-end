@@ -19094,7 +19094,7 @@
            "t": "text",
            "face": "",
            "name": "ムロ",
-           "pic": "muro_normal",
+           "pic": "muro_tired1",
            "picPos": "C",
            "text": "大丈夫ですか？顔色が悪いですが……"
           },
@@ -19103,7 +19103,7 @@
            "face": "",
            "name": "",
            "text": "もうダメだ、頭の中で囁きが聞こえる",
-           "pic": "muro_normal",
+           "pic": "",
            "picPos": "C",
            "fx": "auto",
            "fxLv": 3
