@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19f';
+const GAME_VER='2026-12-19g';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -555,7 +555,7 @@ const SKIPSTOP=new Set(['choice','othello','wish','gift','shop','shopview','name
 async function cmd(c,cx){if(c.t!=='text'&&c.t!=='item')pendCard=null;if(SKIPSTOP.has(c.t))stopSkip();if(REPLAY&&REPLAYSKIP.has(c.t))return;
   switch(c.t){
     case'text':await showText(c);break;
-    case'choice':{const op=c.options.filter(o=>(!o.cond||evalCond(o.cond,cx))&&(!o.cond2||evalCond(o.cond2,cx)));if(!op.length)break;const i=await showChoice(op.map(o=>o.label));await exec(op[i].cmds,cx);break}
+    case'choice':{const op=c.options.filter(o=>(!o.cond||evalCond(o.cond,cx))&&(!o.cond2||evalCond(o.cond2,cx)));if(!op.length)break;const i=await showChoice(op.map(o=>o.label),op.map(o=>o.fx||''));await exec(op[i].cmds,cx);break}
     case'othello':{hideMsg();const r=await playOthello(c.name||'ピヲラ');if(c.var!=null&&+c.var>=0)S.vr[+c.var]=r;break}
     case'wish':{const L=G.shop.pool.map((r,i)=>({r,i,it:G.items.find(x=>x.id===r.item)})).filter(o=>{const r=o.r,d=S.day+1;return o.it&&!(r.once&&S.once[o.i])&&!(r.showOnce&&S.shown&&S.shown[o.i])&&d>=(r.from||1)&&(r.to==null||r.to===''||d<=r.to)&&(r.sw==null||r.sw<0||S.sw[r.sw])&&(c.parts?o.it.gift===false:true)});
       // 明日並ぶ可能性がある物だけ（取得済み・もう出ない一度きりの物・期間外は出さない）
@@ -687,14 +687,18 @@ function fxSet(c){const lv=Math.max(1,Math.min(5,+c.fxLv||3)),k=lv/5;FXR.k=k;FXR
   FXR.set=!c.fx?[]:c.fx==='auto'?['wave','ghost','shake','drift','glitch'].slice(0,lv):[c.fx];if(FXR.set.length&&!FXR.run){FXR.run=true;requestAnimationFrame(fxTick)}}
 function fxAdd(s){if(!FXR.set.length){textEl.textContent+=s;return}for(const ch of s){if(ch==='\n'){textEl.append(document.createElement('br'));continue}const e=document.createElement('span');e.textContent=ch;e.style.display='inline-block';e.style.whiteSpace='pre';textEl.append(e);FXR.chars.push({el:e,c:ch,g:0,i:FXR.chars.length})}}
 function fxTick(ts){if(!FXR.set.length||!FXR.chars.length&&!msgEl.classList.contains('show')){FXR.run=false;return}const t=ts/1000,k=FXR.k,S2=FXR.set;
-  for(const o of FXR.chars){if(!o.el.isConnected)continue;const i=o.i;let x=0,y=0,r=0,sh='none',op=1;
+  for(const o of FXR.chars){if(!o.el.isConnected)continue;fxStep(o,t,S2,k)}
+  requestAnimationFrame(fxTick)}
+function fxStep(o,t,S2,k){const i=o.i;let x=0,y=0,r=0,sh='none',op=1;
     if(S2.includes('wave'))y+=Math.sin(t*2.4+i*.55)*(1+k*4);
     if(S2.includes('drift')){x+=Math.sin(t*.9+i*1.7)*k*3;r+=Math.sin(t*1.3+i)*k*8}
     if(S2.includes('shake')&&Math.random()<.5){x+=(Math.random()-.5)*k*4;y+=(Math.random()-.5)*k*4}
     if(S2.includes('ghost')){const d=1+k*3+Math.sin(t*3+i*.3)*k*2;sh=`${d}px 0 0 rgba(255,255,255,${.25+k*.2}),${-d}px 0 0 rgba(255,255,255,${.12+k*.15})`;op=.85+Math.sin(t*7+i)*.15*k}
     if(S2.includes('glitch')){if(o.g>0)o.g--;else if(o.el.textContent!==o.c)o.el.textContent=o.c;else if(Math.random()<k*.012){o.el.textContent=FXGL[Math.floor(Math.random()*FXGL.length)];o.g=4+Math.floor(Math.random()*6)}}
     o.el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`;o.el.style.textShadow=sh;o.el.style.opacity=op}
-  requestAnimationFrame(fxTick)}
+// 選択肢の文字の演出（選択肢ごとの fx）
+const CFX={list:[],run:false};function cfxTick(ts){CFX.list=CFX.list.filter(o=>o.el.isConnected);if(!CFX.list.length){CFX.run=false;return}const t=ts/1000;for(const o of CFX.list)fxStep(o,t,o.set,o.k);requestAnimationFrame(cfxTick)}
+function cfxLabel(b,l,fx){const set=fx==='auto'?['wave','ghost','shake']:[fx],k=.6;b.textContent='';[...l].forEach((ch,i)=>{const e=document.createElement('span');e.textContent=ch;e.style.display='inline-block';e.style.whiteSpace='pre';b.append(e);CFX.list.push({el:e,c:ch,g:0,i,set,k})});if(!CFX.run){CFX.run=true;requestAnimationFrame(cfxTick)}}
 async function showText0(c){
   fxSet(c);
   const rk=rkey(c),wasRead=READ.has(rk);if(!wasRead)stopSkip();
@@ -725,10 +729,10 @@ async function showText0(c){
   }
   READ.add(rk);saveRead();
 }
-function showChoice(labels){
+function showChoice(labels,fxs){
   return new Promise(r=>{
     onAdvance=null;chEl.innerHTML='';skipBtn.style.display='none';msgEl.classList.remove('hasSkip');
-    labels.forEach((l,i)=>{const b=document.createElement('button');b.className='ui-btn';b.textContent=l;
+    labels.forEach((l,i)=>{const b=document.createElement('button');b.className='ui-btn';b.textContent=l;if(fxs&&fxs[i])cfxLabel(b,l,fxs[i]);
       b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();chEl.style.display='none';r(i)});chEl.append(b)});
     chEl.style.display='flex';navMove(chEl,0);
   });
