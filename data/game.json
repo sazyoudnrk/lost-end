@@ -19097,6 +19097,16 @@
            "pic": "muro_normal",
            "picPos": "C",
            "text": "大丈夫ですか？顔色が悪いですが……"
+          },
+          {
+           "t": "text",
+           "face": "",
+           "name": "",
+           "text": "もうダメだ、頭の中で囁きが聞こえる",
+           "pic": "muro_normal",
+           "picPos": "C",
+           "fx": "auto",
+           "fxLv": 3
           }
          ],
          "else": [
