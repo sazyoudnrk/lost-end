@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19c';
+const GAME_VER='2026-12-19d';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -681,7 +681,22 @@ function rkey(c){const s=(c.name||'')+'\u0001'+(c.text||'');let h=0x811c9dc5;for
 const skipBtn=$('#skipBtn');function updSkip(){skipBtn.textContent=SKIP?'スキップ中':'スキップ';skipBtn.classList.toggle('on',SKIP)}
 function stopSkip(){if(SKIP){SKIP=false;updSkip()}}
 skipBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SKIP=!SKIP;updSkip();if(SKIP&&onAdvance)onAdvance()});
+// 文字演出（文章コマンドの「演出」）：ずれ・ふるえ・おまかせ（強さ1〜5で重ねていく）
+const FXR={set:[],k:0,chars:[],run:false};const FXGL='▓▒░#*?ヲ※■□ﾇﾈ…';
+function fxSet(c){const lv=Math.max(1,Math.min(5,+c.fxLv||3)),k=lv/5;FXR.k=k;FXR.chars=[];
+  FXR.set=!c.fx?[]:c.fx==='auto'?['wave','ghost','shake','drift','glitch'].slice(0,lv):[c.fx];if(FXR.set.length&&!FXR.run){FXR.run=true;requestAnimationFrame(fxTick)}}
+function fxAdd(s){if(!FXR.set.length){textEl.textContent+=s;return}for(const ch of s){if(ch==='\n'){textEl.append(document.createElement('br'));continue}const e=document.createElement('span');e.textContent=ch;e.style.display='inline-block';e.style.whiteSpace='pre';textEl.append(e);FXR.chars.push({el:e,c:ch,g:0,i:FXR.chars.length})}}
+function fxTick(ts){if(!FXR.set.length||!FXR.chars.length&&!msgEl.classList.contains('show')){FXR.run=false;return}const t=ts/1000,k=FXR.k,S2=FXR.set;
+  for(const o of FXR.chars){if(!o.el.isConnected)continue;const i=o.i;let x=0,y=0,r=0,sh='none',op=1;
+    if(S2.includes('wave'))y+=Math.sin(t*2.4+i*.55)*(1+k*4);
+    if(S2.includes('drift')){x+=Math.sin(t*.9+i*1.7)*k*3;r+=Math.sin(t*1.3+i)*k*8}
+    if(S2.includes('shake')&&Math.random()<.5){x+=(Math.random()-.5)*k*4;y+=(Math.random()-.5)*k*4}
+    if(S2.includes('ghost')){const d=1+k*3+Math.sin(t*3+i*.3)*k*2;sh=`${d}px 0 0 rgba(255,255,255,${.25+k*.2}),${-d}px 0 0 rgba(255,255,255,${.12+k*.15})`;op=.85+Math.sin(t*7+i)*.15*k}
+    if(S2.includes('glitch')){if(o.g>0)o.g--;else if(o.el.textContent!==o.c)o.el.textContent=o.c;else if(Math.random()<k*.012){o.el.textContent=FXGL[Math.floor(Math.random()*FXGL.length)];o.g=4+Math.floor(Math.random()*6)}}
+    o.el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`;o.el.style.textShadow=sh;o.el.style.opacity=op}
+  requestAnimationFrame(fxTick)}
 async function showText0(c){
+  fxSet(c);
   const rk=rkey(c),wasRead=READ.has(rk);if(!wasRead)stopSkip();
   if(c.pic==='-')setPic(c.picPos||'C',null);
   else if(c.pic){await setPic(c.picPos||'C',moodPic(c.pic));setActive(c.picPos||'C')}
@@ -693,15 +708,15 @@ async function showText0(c){
   const ns=(G.system&&G.system.nameSw)||{},hid=c.name&&ns[c.name]!=null&&ns[c.name]>=0&&!S.sw[ns[c.name]];const nm=hid?'？':(c.name==='主人公'?(S&&S.pname||'？'):(c.name||'').replace(/\[pname\]/g,pName()));nameEl.textContent=nm;nameEl.style.display=nm?'block':'none';
   // [p] で改ページ（前後の改行は無視）
   for(const page of (c.text||'').split(/\n?\[p\]\n?/)){
-    textEl.textContent='';arrowEl.style.display='none';
-    if(SKIP&&wasRead){for(const tk of tokenize(page))if(tk.s!=null)textEl.textContent+=tk.s;onAdvance=stopSkip;await sleep(60);onAdvance=null;
+    textEl.textContent='';FXR.chars=[];arrowEl.style.display='none';
+    if(SKIP&&wasRead){for(const tk of tokenize(page))if(tk.s!=null)fxAdd(tk.s);onAdvance=stopSkip;await sleep(60);onAdvance=null;
       if(SKIP)continue;arrowEl.style.display='block';await new Promise(r=>{onAdvance=()=>{onAdvance=null;r()}});arrowEl.style.display='none';continue}
     let skip=false,typing=true;
     const done=new Promise(r=>{onAdvance=()=>{if(typing)skip=true;else{onAdvance=null;r()}}});
     for(const tk of tokenize(page)){
       if(tk.w!=null){if(!skip&&!SKIP)await waitMs(tk.w,()=>skip||SKIP)}
       else if(tk.shake){if(!skip){msgEl.classList.remove('shake');void msgEl.offsetWidth;msgEl.classList.add('shake')}}
-      else{textEl.textContent+=tk.s;const dl=[50,28,12,0][OPT.tspd??1];if(!skip&&!SKIP&&dl)await waitMs(dl,()=>skip||SKIP)}
+      else{fxAdd(tk.s);const dl=[50,28,12,0][OPT.tspd??1];if(!skip&&!SKIP&&dl)await waitMs(dl,()=>skip||SKIP)}
     }
     typing=false;
     if(SKIP&&wasRead){onAdvance=stopSkip;await sleep(60);onAdvance=null;if(SKIP)continue}

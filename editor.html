@@ -92,7 +92,7 @@ canvas{image-rendering:pixelated}
 <body>
 <script>
 'use strict';
-const APP_VER='2026-11-24c';
+const APP_VER='2026-12-19a';
 // 新しい版が公開されていたら知らせる（ブラウザのキャッシュ対策）
 async function checkUpdate(){try{const r=await fetch('editor.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_VER='([^']+)'/);
   if(!m||m[1]===APP_VER)return;saveDraft();const b=h('div',{style:'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:300;background:#5b8cff;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;text-align:center',
@@ -885,6 +885,8 @@ function cmdForm(b,d,rr){
       c.append(h('div',{class:'row',style:'align-items:center;margin-top:6px'},pc?thumb(pc.image):null,
         fSel('立ち絵',d,'pic',[['','そのまま'],['-','消す'],...G.pictures.map(x=>[x.id,x.name])],{on:rr}),fSel('位置',d,'picPos',[['L','左'],['C','中央'],['R','右']])),
         h('div',{class:'hint'},'立ち絵を選ぶと、その位置に表示して話し手にします（他の立ち絵は少し暗く）。「そのまま」は前の状態を続けます。イベントが終わると自動で消えます'));
+      c.append(h('div',{class:'row',style:'margin-top:6px'},fSel('文字の演出',d,'fx',[['','なし'],['drift','ずれ'],['shake','ふるえ'],['auto','おまかせ（強さで重ねる）']],{on:()=>{if(d.fx&&!d.fxLv)d.fxLv=3;rr()}}),d.fx?fNum('強さ（1〜5）',d,'fxLv',{min:1,max:5}):null),
+        d.fx==='auto'?h('div',{class:'hint'},'おまかせ：1 ゆらゆら → 2 ＋にじみ → 3 ＋ふるえ → 4 ＋ずれ → 5 ＋文字化け'):null);
       break}
     case'choice':
       d.options.forEach((o,i)=>{const inp=h('input',{type:'text',value:o.label,oninput:()=>{o.label=inp.value}});
