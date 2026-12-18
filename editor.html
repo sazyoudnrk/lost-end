@@ -107,7 +107,7 @@ canvas{image-rendering:pixelated}
 <body>
 <script>
 'use strict';
-const APP_VER='2026-12-19b';
+const APP_VER='2026-12-19c';
 // 新しい版が公開されていたら知らせる（ブラウザのキャッシュ対策）
 async function checkUpdate(){try{const r=await fetch('editor.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_VER='([^']+)'/);
   if(!m||m[1]===APP_VER)return;saveDraft();const b=h('div',{style:'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:300;background:#5b8cff;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;text-align:center',
@@ -829,7 +829,7 @@ function cmdTree(root,rr){
     if(!shut)list(arr,depth+2)};
   (function list(arr,depth){
     arr.forEach((c,i)=>{
-      wrap.append(row(depth,'',label(c),()=>cmdMenu(arr,i,rr)));
+      wrap.append(row(depth,'',label(c),()=>cmdMenu(arr,i,rr,root)));
       if(c.t==='choice'){c.options.forEach(o=>br(depth,'「'+o.label+'」のとき',o.cmds,list));wrap.append(row(depth+1,'br','◆ 分岐終了'))}
       if(c.t==='vcase'){(c.cases||[]).forEach(k=>br(depth,`${c.src==='day'?k.val+'日目':k.val} のとき`,k.cmds,list));if(c.hasElse)br(depth,'それ以外',c.else,list);wrap.append(row(depth+1,'br','◆ 分岐終了'))}
       if(c.t==='random'){(c.options||[]).forEach(o=>br(depth,`候補「${o.label}」`,o.cmds,list));wrap.append(row(depth+1,'br','◆ 分岐終了'))}
@@ -839,12 +839,22 @@ function cmdTree(root,rr){
   })(root,0);
   return wrap;
 }
-function cmdMenu(arr,i,rr){
+
+// 文章プレビュー：選んだ行から（分岐の中なら、分岐の後ろの続きも）文章の流れだけをゲーム画面で再生
+let TPV_CTX={};
+function cmdSubs(c){return c.t==='choice'||c.t==='random'?(c.options||[]).map(o=>o.cmds):c.t==='vcase'?[...(c.cases||[]).map(k=>k.cmds),...(c.hasElse?[c.else]:[])]:c.t==='if'?[c.then,...(c.hasElse?[c.else]:[])]:[]}
+function findParentList(list,target){for(let i=0;i<list.length;i++)for(const s of cmdSubs(list[i])){if(s===target)return{list,idx:i};const r=findParentList(s,target);if(r)return r}return null}
+function textPreview(root,arr,i){let out=arr.slice(i),cur=arr;while(cur!==root){const p=findParentList(root,cur);if(!p)break;out=out.concat(p.list.slice(p.idx+1));cur=p.list}
+  saveDraft();lsSet('tpv',{cmds:clone(out),mapId:TPV_CTX.mapId,evId:TPV_CTX.evId});
+  const fr=h('iframe',{src:'index.html?preview=1&tpv=1&v='+Date.now(),style:'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;background:#000'});
+  const done=e=>{if(e.data==='tpvClose'){fr.remove();removeEventListener('message',done)}};addEventListener('message',done);document.body.append(fr)}
+function cmdMenu(arr,i,rr,root){
   const c=arr[i];
   const edit=()=>{if(c.t==='erase'||c.t==='end'||c.t==='sleep'){toast('設定項目はありません');return}
     editCmd(c,s=>{arr[i]=s;changed();rr()},c.t==='text'?{next:s=>{arr[i]=s;changed();rr();textChain(arr,i+1,rr,{t:'text',face:s.face,name:s.name,picPos:s.picPos,text:''})}}:{})};
   actionMenu([
     ['✏️ 編集',edit],
+    root?['▶ ここから文章プレビュー',()=>textPreview(root,arr,i)]:null,
     ['⬆ 上へ移動',()=>{if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);changed();rr()}}],
     ['⬇ 下へ移動',()=>{if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);changed();rr()}}],
     ['➕ この上に追加',()=>addMenu(arr,i,rr)],
@@ -1006,7 +1016,7 @@ function openEvent(m,ev,onClose){
     b.append(card('画像',...imageField(pg,api.rerender,m)));
     b.append(card('起動条件',h('div',{class:'row'},fSel('トリガー',pg,'trigger',[['action','調べる（A）'],['touch','プレイヤー接触'],['auto','自動実行']],{on:api.rerender}),fSel('重なり',pg,'priority',[['same','キャラと同じ'],['below','キャラの下']])),
       fChk('すり抜け',pg,'through'),pg.trigger==='auto'?h('div',{class:'hint'},'自動実行は、スイッチ等で条件を外さないと繰り返し実行されます'):null));
-    b.append(card('実行内容',cmdTree(pg.cmds,api.rerender)));
+    TPV_CTX={mapId:m.id,evId:ev.id};b.append(card('実行内容',cmdTree(pg.cmds,api.rerender)));
   },{actions:[['複製',api=>{const p=freeNear(m,ev.x,ev.y);if(!p){toast('となりに空きマスがありません。コピーして貼り付けてください');return}const n=pasteEvent(m,ev,p.x,p.y);api.close();toast(`(${p.x},${p.y}) に複製しました`);setTimeout(()=>openEvent(m,n),250)},' '],['コピー',()=>{EVCLIP=clone(ev);toast('コピーしました。🎯EVで空きマスをタップして貼り付け（別のマップにも貼れます）')},' '],['削除',api=>{if(confirm('このイベントを削除しますか？')){m.events.splice(m.events.indexOf(ev),1);changed();api.close()}},'dg']],onClose:()=>{reqDraw();onClose&&onClose()}});
 }
 

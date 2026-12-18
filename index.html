@@ -241,12 +241,12 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19d';
+const GAME_VER='2026-12-19e';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
 const NS='rpgmk:'+location.pathname.replace(/[^/]*$/,'');
-const Q=new URLSearchParams(location.search);
+const Q=new URLSearchParams(location.search);const TPV=PREVIEW_Q()&&Q.has('tpv');function PREVIEW_Q(){return Q.get('preview')==='1'}
 const PREVIEW=Q.has('preview');
 const SAVEKEY=NS+(PREVIEW?'save_preview':'save');
 const ENDKEY=NS+(PREVIEW?'endings_preview':'endings');
@@ -540,7 +540,7 @@ function checkAction(){
   if(e){runEvent(e);return true}return false;
 }
 function checkBump(x,y){const e=evAt(x,y,e=>e.page.priority!=='below'&&e.page.trigger==='touch');if(e){runEvent(e);return true}return false}
-function checkAuto(){if($('#title').style.display==='flex')return;const e=events.find(e=>!e.erased&&e.page&&e.page.trigger==='auto');if(e)runEvent(e)}
+function checkAuto(){if($('#title').style.display==='flex'||TPV)return;const e=events.find(e=>!e.erased&&e.page&&e.page.trigger==='auto');if(e)runEvent(e)}
 
 /* ---------- イベント実行 ---------- */
 async function runEvent(ev){
@@ -1076,8 +1076,19 @@ function showTitle(){stopBgm(300);
   // テストプレイ：エディタに戻るボタン（タブを閉じる。閉じられなければエディタを開く）
   if(PREVIEW){const b=$('#pvBack');b.classList.remove('hide');b.onclick=()=>{window.close();setTimeout(()=>location.href='editor.html',300)}}
   if(PREVIEW){$('#dbgBtn').classList.remove('hide');$('#dbgBtn').onclick=openDbg}
-  if(PREVIEW)startNew();else{await askBgm();showTitle()}
+  if(TPV)runTextPreview();else if(PREVIEW)startNew();else{await askBgm();showTitle()}
 })();
+
+// ===== 文章プレビュー（エディタの「ここからプレビュー」）：その行から文章の流れだけを再生する =====
+async function runTextPreview(){let D=null;try{D=JSON.parse(localStorage.getItem(NS+'tpv')||'null')}catch(e){}
+  {const mp0=D&&G.maps.find(m=>m.id===D.mapId),e0=mp0&&(mp0.events||[]).find(e=>e&&e.id===D.evId);if(mp0){Q.set('map',mp0.id);Q.set('x',e0?e0.x:Math.floor(mp0.w/2));Q.set('y',e0?Math.min(mp0.h-1,e0.y+1):Math.floor(mp0.h/2))}}
+  await startNew();const hideUI=()=>{showControls(false);$('#pvBack').classList.remove('hide')};hideUI();$('#pvBack').textContent='× プレビュー終了';
+  const closeAll=()=>{try{window.parent!==window&&window.parent.postMessage('tpvClose','*')}catch(e){}window.close()};$('#pvBack').onclick=closeAll;
+  const tag=document.createElement('div');tag.id='tpvTag';tag.textContent='― 文章プレビュー ―';tag.style.cssText='position:absolute;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;font-size:13px;letter-spacing:.3em;background:#000;border:2px solid #fff;padding:2px 12px;white-space:nowrap';document.body.append(tag);
+  if(!D||!Array.isArray(D.cmds)){await showText({name:'',text:'プレビューする文章がありません。'});return}
+  let evd=null;const mp=G.maps.find(m=>m.id===D.mapId);if(mp)evd=(mp.events||[]).find(e=>e&&e.id===D.evId)||null;
+  for(;;){REPLAY=true;try{await runEvent({page:{cmds:JSON.parse(JSON.stringify(D.cmds))},d:evd||{name:'プレビュー'}})}catch(e){console.error(e)}finally{REPLAY=false}
+    hideUI();hideMsg();busy=true;tapEl.style.display='block';const i=await showChoice(['↻ もう一度','× 閉じる']);hideMsg();busy=false;tapEl.style.display='none';if(i===1){closeAll();return}}}
 // ===== デバッグ（テストプレイ専用）=====
 const DBGKEY=NS+'dbgsnaps';
 function dbgSnaps(){try{return JSON.parse(localStorage.getItem(DBGKEY)||'[]')}catch(e){return[]}}
