@@ -2040,19 +2040,23 @@
          "t": "if",
          "cond": {
           "type": "var",
-          "id": 10,
-          "op": ">=",
-          "val": 100
+          "id": 17,
+          "op": "<=",
+          "val": 0
          },
          "hasElse": true,
          "then": [
+          {
+           "t": "comment",
+           "text": "主人公の正気度が0のときは、相手の正気度に関係なく主人公を心配する"
+          },
           {
            "t": "text",
            "face": "",
            "name": "ニノマエ",
            "pic": "ninomae_normal",
            "picPos": "C",
-           "text": "どうした"
+           "text": "お前、大丈夫か？顔色ひどいぞ。"
           }
          ],
          "else": [
@@ -2062,7 +2066,7 @@
             "type": "var",
             "id": 10,
             "op": ">=",
-            "val": 76
+            "val": 100
            },
            "hasElse": true,
            "then": [
@@ -2072,7 +2076,7 @@
              "name": "ニノマエ",
              "pic": "ninomae_normal",
              "picPos": "C",
-             "text": "……ひまなのか"
+             "text": "どうした"
             }
            ],
            "else": [
@@ -2082,7 +2086,7 @@
               "type": "var",
               "id": 10,
               "op": ">=",
-              "val": 51
+              "val": 76
              },
              "hasElse": true,
              "then": [
@@ -2092,7 +2096,7 @@
                "name": "ニノマエ",
                "pic": "ninomae_normal",
                "picPos": "C",
-               "text": "俺に何か用"
+               "text": "……ひまなのか"
               }
              ],
              "else": [
@@ -2102,7 +2106,7 @@
                 "type": "var",
                 "id": 10,
                 "op": ">=",
-                "val": 41
+                "val": 51
                },
                "hasElse": true,
                "then": [
@@ -2112,7 +2116,7 @@
                  "name": "ニノマエ",
                  "pic": "ninomae_normal",
                  "picPos": "C",
-                 "text": "……"
+                 "text": "俺に何か用"
                 }
                ],
                "else": [
@@ -2122,7 +2126,7 @@
                   "type": "var",
                   "id": 10,
                   "op": ">=",
-                  "val": 31
+                  "val": 41
                  },
                  "hasElse": true,
                  "then": [
@@ -2130,9 +2134,9 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "頭の中がうるさい、あんまりいい状況じゃない",
                    "pic": "ninomae_normal",
-                   "picPos": "C"
+                   "picPos": "C",
+                   "text": "……"
                   }
                  ],
                  "else": [
@@ -2142,7 +2146,7 @@
                     "type": "var",
                     "id": 10,
                     "op": ">=",
-                    "val": 21
+                    "val": 31
                    },
                    "hasElse": true,
                    "then": [
@@ -2150,7 +2154,7 @@
                      "t": "text",
                      "face": "",
                      "name": "ニノマエ",
-                     "text": "目のフレームレートが落ちたような感じ。ぼんやりする……",
+                     "text": "頭の中がうるさい、あんまりいい状況じゃない",
                      "pic": "ninomae_normal",
                      "picPos": "C"
                     }
@@ -2162,7 +2166,7 @@
                       "type": "var",
                       "id": 10,
                       "op": ">=",
-                      "val": 11
+                      "val": 21
                      },
                      "hasElse": true,
                      "then": [
@@ -2170,19 +2174,41 @@
                        "t": "text",
                        "face": "",
                        "name": "ニノマエ",
-                       "text": "明るい絵が描けなくなった",
+                       "text": "目のフレームレートが落ちたような感じ。ぼんやりする……",
                        "pic": "ninomae_normal",
                        "picPos": "C"
                       }
                      ],
                      "else": [
                       {
-                       "t": "text",
-                       "face": "",
-                       "name": "ニノマエ",
-                       "pic": "ninomae_normal",
-                       "picPos": "C",
-                       "text": "描かないと、忘れないように……"
+                       "t": "if",
+                       "cond": {
+                        "type": "var",
+                        "id": 10,
+                        "op": ">=",
+                        "val": 11
+                       },
+                       "hasElse": true,
+                       "then": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ニノマエ",
+                         "text": "明るい絵が描けなくなった",
+                         "pic": "ninomae_normal",
+                         "picPos": "C"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ニノマエ",
+                         "pic": "ninomae_normal",
+                         "picPos": "C",
+                         "text": "描かないと、忘れないように……"
+                        }
+                       ]
                       }
                      ]
                     }
@@ -4655,19 +4681,23 @@
          "t": "if",
          "cond": {
           "type": "var",
-          "id": 9,
-          "op": ">=",
-          "val": 100
+          "id": 17,
+          "op": "<=",
+          "val": 0
          },
          "hasElse": true,
          "then": [
+          {
+           "t": "comment",
+           "text": "主人公の正気度が0のときは、相手の正気度に関係なく主人公を心配する"
+          },
           {
            "t": "text",
            "face": "",
            "name": "ネイサ",
            "pic": "neisa_normal",
            "picPos": "C",
-           "text": "やあ[pname]、なんか用かな？"
+           "text": "……キミ、大丈夫かい？顔色が悪いよ。"
           }
          ],
          "else": [
@@ -4677,7 +4707,7 @@
             "type": "var",
             "id": 9,
             "op": ">=",
-            "val": 76
+            "val": 100
            },
            "hasElse": true,
            "then": [
@@ -4687,7 +4717,7 @@
              "name": "ネイサ",
              "pic": "neisa_normal",
              "picPos": "C",
-             "text": "俺に用かな？"
+             "text": "やあ[pname]、なんか用かな？"
             }
            ],
            "else": [
@@ -4697,7 +4727,7 @@
               "type": "var",
               "id": 9,
               "op": ">=",
-              "val": 51
+              "val": 76
              },
              "hasElse": true,
              "then": [
@@ -4707,7 +4737,7 @@
                "name": "ネイサ",
                "pic": "neisa_normal",
                "picPos": "C",
-               "text": "俺と何か話すかい？"
+               "text": "俺に用かな？"
               }
              ],
              "else": [
@@ -4717,7 +4747,7 @@
                 "type": "var",
                 "id": 9,
                 "op": ">=",
-                "val": 41
+                "val": 51
                },
                "hasElse": true,
                "then": [
@@ -4727,7 +4757,7 @@
                  "name": "ネイサ",
                  "pic": "neisa_normal",
                  "picPos": "C",
-                 "text": "あんまり思考を巡らすと、体に毒だ。"
+                 "text": "俺と何か話すかい？"
                 }
                ],
                "else": [
@@ -4737,7 +4767,7 @@
                   "type": "var",
                   "id": 9,
                   "op": ">=",
-                  "val": 31
+                  "val": 41
                  },
                  "hasElse": true,
                  "then": [
@@ -4745,9 +4775,9 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "考えすぎて寝れてない、キミもそうだろ",
                    "pic": "neisa_normal",
-                   "picPos": "C"
+                   "picPos": "C",
+                   "text": "あんまり思考を巡らすと、体に毒だ。"
                   }
                  ],
                  "else": [
@@ -4757,7 +4787,7 @@
                     "type": "var",
                     "id": 9,
                     "op": ">=",
-                    "val": 21
+                    "val": 31
                    },
                    "hasElse": true,
                    "then": [
@@ -4765,7 +4795,7 @@
                      "t": "text",
                      "face": "",
                      "name": "ネイサ",
-                     "text": "みんな正気を保てているだろうか……",
+                     "text": "考えすぎて寝れてない、キミもそうだろ",
                      "pic": "neisa_normal",
                      "picPos": "C"
                     }
@@ -4777,7 +4807,7 @@
                       "type": "var",
                       "id": 9,
                       "op": ">=",
-                      "val": 11
+                      "val": 21
                      },
                      "hasElse": true,
                      "then": [
@@ -4785,19 +4815,41 @@
                        "t": "text",
                        "face": "",
                        "name": "ネイサ",
-                       "text": "なんも喉を通らねえよ、クソ……",
+                       "text": "みんな正気を保てているだろうか……",
                        "pic": "neisa_normal",
                        "picPos": "C"
                       }
                      ],
                      "else": [
                       {
-                       "t": "text",
-                       "face": "",
-                       "name": "ネイサ",
-                       "pic": "neisa_normal",
-                       "picPos": "C",
-                       "text": "俺は役立たずだ、役立たず、役立たず……"
+                       "t": "if",
+                       "cond": {
+                        "type": "var",
+                        "id": 9,
+                        "op": ">=",
+                        "val": 11
+                       },
+                       "hasElse": true,
+                       "then": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ネイサ",
+                         "text": "なんも喉を通らねえよ、クソ……",
+                         "pic": "neisa_normal",
+                         "picPos": "C"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ネイサ",
+                         "pic": "neisa_normal",
+                         "picPos": "C",
+                         "text": "俺は役立たずだ、役立たず、役立たず……"
+                        }
+                       ]
                       }
                      ]
                     }
@@ -10693,19 +10745,23 @@
          "t": "if",
          "cond": {
           "type": "var",
-          "id": 11,
-          "op": ">=",
-          "val": 100
+          "id": 17,
+          "op": "<=",
+          "val": 0
          },
          "hasElse": true,
          "then": [
+          {
+           "t": "comment",
+           "text": "主人公の正気度が0のときは、相手の正気度に関係なく主人公を心配する"
+          },
           {
            "t": "text",
            "face": "",
            "name": "ピヲラ",
            "pic": "piwora_normal",
            "picPos": "C",
-           "text": "私と話したいのね！"
+           "text": "ちょっと、あんた大丈夫？顔色悪いわよ……"
           }
          ],
          "else": [
@@ -10715,7 +10771,7 @@
             "type": "var",
             "id": 11,
             "op": ">=",
-            "val": 76
+            "val": 100
            },
            "hasElse": true,
            "then": [
@@ -10725,7 +10781,7 @@
              "name": "ピヲラ",
              "pic": "piwora_normal",
              "picPos": "C",
-             "text": "なになに？私に用？"
+             "text": "私と話したいのね！"
             }
            ],
            "else": [
@@ -10735,7 +10791,7 @@
               "type": "var",
               "id": 11,
               "op": ">=",
-              "val": 51
+              "val": 76
              },
              "hasElse": true,
              "then": [
@@ -10745,7 +10801,7 @@
                "name": "ピヲラ",
                "pic": "piwora_normal",
                "picPos": "C",
-               "text": "なにかしら？"
+               "text": "なになに？私に用？"
               }
              ],
              "else": [
@@ -10755,7 +10811,7 @@
                 "type": "var",
                 "id": 11,
                 "op": ">=",
-                "val": 41
+                "val": 51
                },
                "hasElse": true,
                "then": [
@@ -10765,7 +10821,7 @@
                  "name": "ピヲラ",
                  "pic": "piwora_normal",
                  "picPos": "C",
-                 "text": "あの時チキュウに向かわなければ、この旅行会社を選ばなければ、ずっと考えているの。"
+                 "text": "なにかしら？"
                 }
                ],
                "else": [
@@ -10775,7 +10831,7 @@
                   "type": "var",
                   "id": 11,
                   "op": ">=",
-                  "val": 31
+                  "val": 41
                  },
                  "hasElse": true,
                  "then": [
@@ -10783,9 +10839,9 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "どうしてどうしようもない時に懐かしい味を思い出してしまうのかしら。",
                    "pic": "piwora_normal",
-                   "picPos": "C"
+                   "picPos": "C",
+                   "text": "あの時チキュウに向かわなければ、この旅行会社を選ばなければ、ずっと考えているの。"
                   }
                  ],
                  "else": [
@@ -10795,7 +10851,7 @@
                     "type": "var",
                     "id": 11,
                     "op": ">=",
-                    "val": 21
+                    "val": 31
                    },
                    "hasElse": true,
                    "then": [
@@ -10803,7 +10859,7 @@
                      "t": "text",
                      "face": "",
                      "name": "ピヲラ",
-                     "text": "モノクロの船内に嫌気がさしてきたわ\n彩りが足りないのよっ……",
+                     "text": "どうしてどうしようもない時に懐かしい味を思い出してしまうのかしら。",
                      "pic": "piwora_normal",
                      "picPos": "C"
                     }
@@ -10815,7 +10871,7 @@
                       "type": "var",
                       "id": 11,
                       "op": ">=",
-                      "val": 11
+                      "val": 21
                      },
                      "hasElse": true,
                      "then": [
@@ -10823,19 +10879,41 @@
                        "t": "text",
                        "face": "",
                        "name": "ピヲラ",
-                       "text": "頭の中がうるさい！ツイてないのは私のせいじゃない！",
+                       "text": "モノクロの船内に嫌気がさしてきたわ\n彩りが足りないのよっ……",
                        "pic": "piwora_normal",
                        "picPos": "C"
                       }
                      ],
                      "else": [
                       {
-                       "t": "text",
-                       "face": "",
-                       "name": "ピヲラ",
-                       "pic": "piwora_normal",
-                       "picPos": "C",
-                       "text": "ツイてない、ツイてない、ツイてない\n私って昔からずっとそうだった"
+                       "t": "if",
+                       "cond": {
+                        "type": "var",
+                        "id": 11,
+                        "op": ">=",
+                        "val": 11
+                       },
+                       "hasElse": true,
+                       "then": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ピヲラ",
+                         "text": "頭の中がうるさい！ツイてないのは私のせいじゃない！",
+                         "pic": "piwora_normal",
+                         "picPos": "C"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ピヲラ",
+                         "pic": "piwora_normal",
+                         "picPos": "C",
+                         "text": "ツイてない、ツイてない、ツイてない\n私って昔からずっとそうだった"
+                        }
+                       ]
                       }
                      ]
                     }
@@ -17783,19 +17861,23 @@
          "t": "if",
          "cond": {
           "type": "var",
-          "id": 8,
-          "op": ">=",
-          "val": 100
+          "id": 17,
+          "op": "<=",
+          "val": 0
          },
          "hasElse": true,
          "then": [
+          {
+           "t": "comment",
+           "text": "主人公の正気度が0のときは、相手の正気度に関係なく主人公を心配する"
+          },
           {
            "t": "text",
            "face": "",
            "name": "ムロ",
            "pic": "muro_normal",
            "picPos": "C",
-           "text": "何かご用でしょうか？"
+           "text": "大丈夫ですか？顔色が悪いですが……"
           }
          ],
          "else": [
@@ -17805,7 +17887,7 @@
             "type": "var",
             "id": 8,
             "op": ">=",
-            "val": 76
+            "val": 100
            },
            "hasElse": true,
            "then": [
@@ -17815,7 +17897,7 @@
              "name": "ムロ",
              "pic": "muro_normal",
              "picPos": "C",
-             "text": "どうかしましたか？"
+             "text": "何かご用でしょうか？"
             }
            ],
            "else": [
@@ -17825,7 +17907,7 @@
               "type": "var",
               "id": 8,
               "op": ">=",
-              "val": 51
+              "val": 76
              },
              "hasElse": true,
              "then": [
@@ -17835,7 +17917,7 @@
                "name": "ムロ",
                "pic": "muro_normal",
                "picPos": "C",
-               "text": "どうかしましたか"
+               "text": "どうかしましたか？"
               }
              ],
              "else": [
@@ -17845,7 +17927,7 @@
                 "type": "var",
                 "id": 8,
                 "op": ">=",
-                "val": 41
+                "val": 51
                },
                "hasElse": true,
                "then": [
@@ -17855,7 +17937,7 @@
                  "name": "ムロ",
                  "pic": "muro_normal",
                  "picPos": "C",
-                 "text": "うう、余計なことを考えないために、楽しいことをできるだけ考えています。"
+                 "text": "どうかしましたか"
                 }
                ],
                "else": [
@@ -17865,7 +17947,7 @@
                   "type": "var",
                   "id": 8,
                   "op": ">=",
-                  "val": 31
+                  "val": 41
                  },
                  "hasElse": true,
                  "then": [
@@ -17873,9 +17955,9 @@
                    "t": "text",
                    "face": "",
                    "name": "ムロ",
-                   "text": "呼吸がうまく出来ない感覚があります、ス、ストレスのせいかも",
-                   "pic": "muro_tired1",
-                   "picPos": "C"
+                   "pic": "muro_normal",
+                   "picPos": "C",
+                   "text": "うう、余計なことを考えないために、楽しいことをできるだけ考えています。"
                   }
                  ],
                  "else": [
@@ -17885,7 +17967,7 @@
                     "type": "var",
                     "id": 8,
                     "op": ">=",
-                    "val": 21
+                    "val": 31
                    },
                    "hasElse": true,
                    "then": [
@@ -17893,7 +17975,7 @@
                      "t": "text",
                      "face": "",
                      "name": "ムロ",
-                     "text": "……ごめんなさい、全然眠れていなくて",
+                     "text": "呼吸がうまく出来ない感覚があります、ス、ストレスのせいかも",
                      "pic": "muro_tired1",
                      "picPos": "C"
                     }
@@ -17905,7 +17987,7 @@
                       "type": "var",
                       "id": 8,
                       "op": ">=",
-                      "val": 11
+                      "val": 21
                      },
                      "hasElse": true,
                      "then": [
@@ -17913,19 +17995,41 @@
                        "t": "text",
                        "face": "",
                        "name": "ムロ",
-                       "text": "僕の人生は無意味です。長く生きてしまっただけ。",
-                       "pic": "muro_tired2",
+                       "text": "……ごめんなさい、全然眠れていなくて",
+                       "pic": "muro_tired1",
                        "picPos": "C"
                       }
                      ],
                      "else": [
                       {
-                       "t": "text",
-                       "face": "",
-                       "name": "ムロ",
-                       "pic": "muro_tired2",
-                       "picPos": "C",
-                       "text": "[pname]さん？ああ、幻聴じゃなかったんですね……"
+                       "t": "if",
+                       "cond": {
+                        "type": "var",
+                        "id": 8,
+                        "op": ">=",
+                        "val": 11
+                       },
+                       "hasElse": true,
+                       "then": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ムロ",
+                         "text": "僕の人生は無意味です。長く生きてしまっただけ。",
+                         "pic": "muro_tired2",
+                         "picPos": "C"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "t": "text",
+                         "face": "",
+                         "name": "ムロ",
+                         "pic": "muro_tired2",
+                         "picPos": "C",
+                         "text": "[pname]さん？ああ、幻聴じゃなかったんですね……"
+                        }
+                       ]
                       }
                      ]
                     }
