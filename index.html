@@ -171,20 +171,20 @@ body.notouch #pad,body.notouch #abtn,body.notouch #bbtn{display:none}
 #mBody .mfoot{max-width:480px;margin:14px auto 0;border-top:2px solid #fff;padding-top:6px;font-size:12px;opacity:.7;line-height:1.7}
 /* 乗客チケット */
 #mBody .tks{display:flex;flex-direction:column;max-width:440px;margin:6px auto 0;padding-bottom:10px}
-#mBody .tk{all:unset;box-sizing:border-box;display:flex;background:#fff;color:#111;height:116px;margin-top:10px;position:relative;cursor:pointer;
+#mBody .tk{all:unset;box-sizing:border-box;display:flex;background:linear-gradient(to right,#fff calc(100% - 46px),#0000 0);color:#111;height:116px;margin-top:10px;position:relative;cursor:pointer;
   transform:none;animation:tkIn .55s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--d)}
 @keyframes tkIn{0%{transform:translateX(-130%) rotate(-10deg)}70%{transform:translateX(var(--dx)) rotate(var(--r))}100%{transform:none}}
-#mBody .tk.kf,#mBody .tk:active{background:#111;color:#fff}#mBody .tk.kf .stub,#mBody .tk.kf .dots i{border-color:#fff}#mBody .tk.kf .dots i.f{background:#fff}#mBody .tk.kf .fc{border-color:#fff}
+#mBody .tk.kf,#mBody .tk:active{background:linear-gradient(to right,#111 calc(100% - 46px),#0000 0);color:#fff}#mBody .tk.kf .stub,#mBody .tk:active .stub{background:#111}#mBody .tk.kf .stub,#mBody .tk.kf .dots i{border-color:#fff}#mBody .tk.kf .dots i.f{background:#fff}#mBody .tk.kf .fc{border-color:#fff}
 #mBody .tk .fc{width:84px;height:100px;margin:8px;border:2px solid #111;flex:none;background:#fff}
-#mBody .tk .fc canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#mBody .tk .fc canvas{width:100%;height:100%;display:block}
 #mBody .tk .tm{flex:1;min-width:0;padding:8px 4px;display:flex;flex-direction:column;gap:2px}
 #mBody .tk .tm small{font-size:10px;letter-spacing:.12em;opacity:.6}
 #mBody .tk .tm b{font-size:22px;font-weight:normal;letter-spacing:.1em}
 #mBody .tk .tm .ct{font-size:12px}
 #mBody .tk .dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}#mBody .tk .dots i{width:9px;height:9px;border:1.5px solid #111}#mBody .tk .dots i.f{background:#111}
-#mBody .tk .stub{width:46px;border-left:3px dashed #111;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:11px;letter-spacing:.2em}
-#mBody .tk::before,#mBody .tk::after{content:'';position:absolute;right:38px;width:14px;height:14px;border-radius:50%;background:#2a2a2a}
-#mBody .tk::before{top:-7px}#mBody .tk::after{bottom:-7px}
+#mBody .tk .stub{width:46px;box-sizing:border-box;background:#fff;border-left:3px dashed #111;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:11px;letter-spacing:.2em}
+#mBody .tk .stub::before,#mBody .tk .stub::after{content:'';position:absolute;left:-9px;width:14px;height:14px;border-radius:50%;background:#2a2a2a}
+#mBody .tk .stub::before{top:-7px}#mBody .tk .stub::after{bottom:-7px}
 /* 乗客プロフィール */
 #mBody .pf{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 #mBody .pf .ptop{display:flex;gap:12px;align-items:flex-end}
@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-11-24e';
+const GAME_VER='2026-12-19a';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -940,8 +940,9 @@ function pDisp(name){if(name==='主人公')return pName();const ns=(G.system&&G.
 function faceCanvas(p,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const pic=(G.pictures||[]).find(x=>x.id===p.pic);
   if(!pic){const cs=(G.charsets||[]).find(x=>x.id===p.charset);if(cs)loadImg(cs.image).then(im=>{if(!im)return;const[sx,sy,fw,fh]=charRect(im,cs.index,0,1),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=false;
     const cw=fw*.6,ch=cw*h/w;x.drawImage(im,sx+(fw-cw)/2,sy+fh*.14,cw,ch,0,0,w,h)});c.style.imageRendering='pixelated';return c}
-  loadImg(pic.image).then(im=>{if(!im)return;const[cx,cy,cw]=p.crop||[0,0,im.width],ch=cw*h/w,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=true;x.drawImage(im,cx,cy,cw,ch,0,0,w,h);
-    const d=x.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){const v=(a[i]+a[i+1]+a[i+2])/3<170?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}x.putImageData(d,0,0)});return c}
+  // 立ち絵は画面の解像度ぶん大きく描く（縮小で線がガタつかないように）
+  const r=Math.min(3,Math.max(1,window.devicePixelRatio||1));c.width=Math.round(w*r);c.height=Math.round(h*r);
+  loadImg(pic.image).then(im=>{if(!im)return;const[cx,cy,cw]=p.crop||[0,0,im.width],ch=cw*h/w,x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,cx,cy,cw,ch,0,0,c.width,c.height)});return c}
 // 一緒に過ごす会話（その人のイベントの「一緒に過ごす」の中の、過ごした回数で分かれる場合分け）
 let _talkVc=null;function talkVcs(){if(_talkVc)return _talkVc;_talkVc=new Map();
   for(const p of passengers()){if(p.hero)continue;let ev=null;for(const mp of G.maps)for(const e of mp.events)if(e&&e.name===p.name&&e.schedule&&!ev)ev=e;if(!ev)continue;
