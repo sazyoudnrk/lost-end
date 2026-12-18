@@ -4018,11 +4018,27 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "（叫び声）",
+                   "text": "…………",
                    "pic": "ninomae_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "不用意にそんなものを手に入れて、俺に渡して、何がしたいんだ？",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "近寄らないでくれ。",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -4051,11 +4067,27 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "（叫び声）",
+                   "text": "…………",
                    "pic": "ninomae_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "不用意にそんなものを手に入れて、俺に渡して、何がしたいんだ？",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "近寄らないでくれ。",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -4084,11 +4116,27 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "（叫び声）",
+                   "text": "…………",
                    "pic": "ninomae_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "不用意にそんなものを手に入れて、俺に渡して、何がしたいんだ？",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "近寄らないでくれ。",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -4117,11 +4165,27 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "（叫び声）",
+                   "text": "…………",
                    "pic": "ninomae_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "不用意にそんなものを手に入れて、俺に渡して、何がしたいんだ？",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "近寄らないでくれ。",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -4150,11 +4214,27 @@
                    "t": "text",
                    "face": "",
                    "name": "ニノマエ",
-                   "text": "（叫び声）",
+                   "text": "…………",
                    "pic": "ninomae_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "不用意にそんなものを手に入れて、俺に渡して、何がしたいんだ？",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "近寄らないでくれ。",
+                   "pic": "ninomae_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -6984,11 +7064,40 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "（叫び声）",
+                   "text": "うわっ……",
                    "pic": "neisa_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "…………こ、これって……",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "………………",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "これは受け取らない。君は最悪だよ。",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "item",
+                   "id": 68,
+                   "n": 1
                   },
                   {
                    "t": "var",
@@ -7017,11 +7126,40 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "（叫び声）",
+                   "text": "うわっ……",
                    "pic": "neisa_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "…………こ、これって……",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "………………",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "これは受け取らない。君は最悪だよ。",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "item",
+                   "id": 69,
+                   "n": 1
                   },
                   {
                    "t": "var",
@@ -7050,11 +7188,40 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "（叫び声）",
+                   "text": "うわっ……",
                    "pic": "neisa_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "…………こ、これって……",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "………………",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "これは受け取らない。君は最悪だよ。",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "item",
+                   "id": 70,
+                   "n": 1
                   },
                   {
                    "t": "var",
@@ -7083,11 +7250,40 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "（叫び声）",
+                   "text": "うわっ……",
                    "pic": "neisa_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "…………こ、これって……",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "………………",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "これは受け取らない。君は最悪だよ。",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "item",
+                   "id": 71,
+                   "n": 1
                   },
                   {
                    "t": "var",
@@ -7116,11 +7312,40 @@
                    "t": "text",
                    "face": "",
                    "name": "ネイサ",
-                   "text": "（叫び声）",
+                   "text": "うわっ……",
                    "pic": "neisa_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "…………こ、これって……",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "………………",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "これは受け取らない。君は最悪だよ。",
+                   "pic": "neisa_normal",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "item",
+                   "id": 72,
+                   "n": 1
                   },
                   {
                    "t": "var",
@@ -13229,11 +13454,19 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "（叫び声）",
+                   "text": "い、いやっ　近づけないで！",
                    "pic": "piwora_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "それが、何かはわからないわ。でもあんた最低よっ……",
+                   "pic": "piwora_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -13262,11 +13495,19 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "（叫び声）",
+                   "text": "い、いやっ　近づけないで！",
                    "pic": "piwora_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "それが、何かはわからないわ。でもあんた最低よっ……",
+                   "pic": "piwora_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -13295,11 +13536,19 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "（叫び声）",
+                   "text": "い、いやっ　近づけないで！",
                    "pic": "piwora_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "それが、何かはわからないわ。でもあんた最低よっ……",
+                   "pic": "piwora_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -13328,11 +13577,19 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "（叫び声）",
+                   "text": "い、いやっ　近づけないで！",
                    "pic": "piwora_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "それが、何かはわからないわ。でもあんた最低よっ……",
+                   "pic": "piwora_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
@@ -13361,11 +13618,19 @@
                    "t": "text",
                    "face": "",
                    "name": "ピヲラ",
-                   "text": "（叫び声）",
+                   "text": "い、いやっ　近づけないで！",
                    "pic": "piwora_normal",
                    "picPos": "C",
                    "fx": "shake",
                    "fxLv": 5
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "それが、何かはわからないわ。でもあんた最低よっ……",
+                   "pic": "piwora_normal",
+                   "picPos": "C"
                   },
                   {
                    "t": "var",
