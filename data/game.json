@@ -625,6 +625,46 @@
    "value": 250,
    "gift": false,
    "emoji": "🎵"
+  },
+  {
+   "id": 68,
+   "name": "誰かの腕",
+   "desc": "等価交換機から出てきた、誰かの腕。まだ温かい気がする。",
+   "value": 300,
+   "gift": true,
+   "emoji": "💪"
+  },
+  {
+   "id": 69,
+   "name": "誰かの脳",
+   "desc": "等価交換機から出てきた、誰かの脳。まだ温かい気がする。",
+   "value": 300,
+   "gift": true,
+   "emoji": "🧠"
+  },
+  {
+   "id": 70,
+   "name": "誰かの足",
+   "desc": "等価交換機から出てきた、誰かの足。まだ温かい気がする。",
+   "value": 300,
+   "gift": true,
+   "emoji": "🦵"
+  },
+  {
+   "id": 71,
+   "name": "誰かの心臓",
+   "desc": "等価交換機から出てきた、誰かの心臓。まだ温かい気がする。",
+   "value": 300,
+   "gift": true,
+   "emoji": "🫀"
+  },
+  {
+   "id": 72,
+   "name": "誰かの目",
+   "desc": "等価交換機から出てきた、誰かの目。まだ温かい気がする。",
+   "value": 300,
+   "gift": true,
+   "emoji": "👁️"
   }
  ],
  "switches": [
@@ -3958,6 +3998,171 @@
                    "val": 5
                   }
                  ]
+                },
+                {
+                 "val": 68,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ニノマエに誰かの腕を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "（叫び声）",
+                   "pic": "ninomae_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 10,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 69,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ニノマエに誰かの脳を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "（叫び声）",
+                   "pic": "ninomae_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 10,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 70,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ニノマエに誰かの足を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "（叫び声）",
+                   "pic": "ninomae_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 10,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 71,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ニノマエに誰かの心臓を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "（叫び声）",
+                   "pic": "ninomae_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 10,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 72,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ニノマエに誰かの目を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ニノマエ",
+                   "text": "（叫び声）",
+                   "pic": "ninomae_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 10,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
                 }
                ],
                "else": [
@@ -6757,6 +6962,171 @@
                    "id": 17,
                    "op": "add",
                    "val": 5
+                  }
+                 ]
+                },
+                {
+                 "val": 68,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ネイサに誰かの腕を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "（叫び声）",
+                   "pic": "neisa_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 9,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 69,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ネイサに誰かの脳を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "（叫び声）",
+                   "pic": "neisa_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 9,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 70,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ネイサに誰かの足を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "（叫び声）",
+                   "pic": "neisa_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 9,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 71,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ネイサに誰かの心臓を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "（叫び声）",
+                   "pic": "neisa_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 9,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 72,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ネイサに誰かの目を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ネイサ",
+                   "text": "（叫び声）",
+                   "pic": "neisa_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 9,
+                   "op": "sub",
+                   "val": 20
                   }
                  ]
                 }
@@ -12837,6 +13207,171 @@
                    "id": 17,
                    "op": "add",
                    "val": 5
+                  }
+                 ]
+                },
+                {
+                 "val": 68,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ピヲラに誰かの腕を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "（叫び声）",
+                   "pic": "piwora_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 11,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 69,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ピヲラに誰かの脳を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "（叫び声）",
+                   "pic": "piwora_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 11,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 70,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ピヲラに誰かの足を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "（叫び声）",
+                   "pic": "piwora_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 11,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 71,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ピヲラに誰かの心臓を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "（叫び声）",
+                   "pic": "piwora_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 11,
+                   "op": "sub",
+                   "val": 20
+                  }
+                 ]
+                },
+                {
+                 "val": 72,
+                 "cmds": [
+                  {
+                   "t": "comment",
+                   "text": "ムロが消えた後に等価交換機に並ぶ「誰かの体」：叫び声をあげて正気度−20"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "",
+                   "text": "（ピヲラに誰かの目を渡した）",
+                   "pic": "-",
+                   "picPos": "C"
+                  },
+                  {
+                   "t": "text",
+                   "face": "",
+                   "name": "ピヲラ",
+                   "text": "（叫び声）",
+                   "pic": "piwora_normal",
+                   "picPos": "C",
+                   "fx": "shake",
+                   "fxLv": 5
+                  },
+                  {
+                   "t": "var",
+                   "id": 11,
+                   "op": "sub",
+                   "val": 20
                   }
                  ]
                 }
@@ -23283,6 +23818,61 @@
     "once": true,
     "showOnce": true,
     "limitUp": 0
+   },
+   {
+    "item": 68,
+    "price": 300,
+    "weight": 6,
+    "from": 1,
+    "to": "",
+    "sw": 13,
+    "once": true,
+    "limitUp": 0,
+    "showOnce": false
+   },
+   {
+    "item": 69,
+    "price": 300,
+    "weight": 6,
+    "from": 1,
+    "to": "",
+    "sw": 13,
+    "once": true,
+    "limitUp": 0,
+    "showOnce": false
+   },
+   {
+    "item": 70,
+    "price": 300,
+    "weight": 6,
+    "from": 1,
+    "to": "",
+    "sw": 13,
+    "once": true,
+    "limitUp": 0,
+    "showOnce": false
+   },
+   {
+    "item": 71,
+    "price": 300,
+    "weight": 6,
+    "from": 1,
+    "to": "",
+    "sw": 13,
+    "once": true,
+    "limitUp": 0,
+    "showOnce": false
+   },
+   {
+    "item": 72,
+    "price": 300,
+    "weight": 6,
+    "from": 1,
+    "to": "",
+    "sw": 13,
+    "once": true,
+    "limitUp": 0,
+    "showOnce": false
    }
   ],
   "noRepeatFrom": 4
