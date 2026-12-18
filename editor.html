@@ -87,12 +87,27 @@ canvas{image-rendering:pixelated}
 .pe-sw{width:34px;height:34px;border-radius:6px;border:2px solid var(--bd);flex:none;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff}
 .btn.ar{padding:5px 10px;font-weight:700}
 .pe-sw.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+
+/* 本文の全画面エディタ */
+.txed{position:fixed;left:0;right:0;top:0;height:100%;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.txed .th{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--bd)}
+.txed .th .tt{flex:1;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txed textarea{flex:1;border:0;border-radius:0;resize:none;font-size:17px;line-height:1.7;padding:12px 14px;background:var(--bg)}
+.txed .tb{display:flex;gap:6px;overflow-x:auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card,#1b1d23);flex:none}
+.txed .tb button{flex:none}
+.txed .pv{flex:1;overflow:auto;padding:12px 8px;background:#000}
+.txed .pv .pg{position:relative;background:rgba(44,44,44,.9);border:2px solid #fff;border-radius:10px;padding:16px 12px 14px;margin:0 0 22px;color:#fff;font-size:17px;line-height:1.65;white-space:pre-wrap;word-break:break-all;min-height:118px}
+.txed .pv .pg .nm{position:absolute;top:-14px;left:10px;background:#2c2c2c;border:2px solid #fff;border-radius:6px;padding:0 8px;font-size:13px}
+.txed .pv .pg .ln{position:absolute;right:8px;bottom:4px;font-size:11px;opacity:.6}
+.txed .pv .pg.over{border-color:#f66}.txed .pv .pg.over .ln{color:#f88;opacity:1}
+.txbox{white-space:pre-wrap;word-break:break-all;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;min-height:96px;max-height:220px;overflow:hidden;line-height:1.6;cursor:text;position:relative;background:var(--bg)}
+.txbox:empty::before{content:'タップして本文を書く';opacity:.5}
 </style>
 </head>
 <body>
 <script>
 'use strict';
-const APP_VER='2026-12-19a';
+const APP_VER='2026-12-19b';
 // 新しい版が公開されていたら知らせる（ブラウザのキャッシュ対策）
 async function checkUpdate(){try{const r=await fetch('editor.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_VER='([^']+)'/);
   if(!m||m[1]===APP_VER)return;saveDraft();const b=h('div',{style:'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:300;background:#5b8cff;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;text-align:center',
@@ -871,14 +886,32 @@ function nameField(d,rr){
   if(other){const i=h('input',{type:'text',value:cur,placeholder:'名前を入力',oninput:()=>{d.name=i.value}});box.append(field('',i))}
   return box;
 }
+
+// 本文の全画面エディタ：大きい入力欄、キーボードの上に挿入ボタン、ゲームの窓での見え方
+function openTextEditor(d,onDone){const orig=d.text||'';
+  const ta=h('textarea',{spellcheck:false,autocapitalize:'off',autocomplete:'off'});ta.value=orig;
+  const pv=h('div',{class:'pv',style:'display:none'});let mode='edit';
+  const ov=h('div',{class:'txed'});
+  const fit=()=>{const vv=window.visualViewport;if(!vv)return;ov.style.height=vv.height+'px';ov.style.top=vv.offsetTop+'px'};
+  const close=save=>{if(save){d.text=ta.value;changed()}window.visualViewport&&visualViewport.removeEventListener('resize',fit);window.visualViewport&&visualViewport.removeEventListener('scroll',fit);ov.remove();onDone&&onDone()};
+  const render=()=>{pv.innerHTML='';const nm=(d.name||'').replace(/\[pname\]/g,'主人公');
+    ta.value.split(/\n?\[p\]\n?/).forEach((pg,i)=>{const s=pg.replace(/\[pname\]/g,'主人公').replace(/\[w=\d+\]|\[shake\]/g,'').replace(/\[v=(\d+)\]/g,'0').replace(/\[day\]/g,'5').replace(/\[slot\]/g,'昼').replace(/\[money\]/g,'120');
+      const b=h('div',{class:'pg'});if(nm)b.append(h('div',{class:'nm'},nm));const tx=h('div');tx.textContent=s;b.append(tx);pv.append(b);
+      const lh=17*1.65,n=Math.round(tx.getBoundingClientRect().height/lh);b.append(h('div',{class:'ln'},`${i+1}ページ目　${n}行`));if(n>3)b.classList.add('over')})};
+  const sw=h('button',{class:'btn sm',onclick:()=>{mode=mode==='edit'?'pv':'edit';ta.style.display=mode==='edit'?'':'none';pv.style.display=mode==='pv'?'':'none';tbar.style.display=mode==='edit'?'':'none';sw.textContent=mode==='edit'?'👁 見え方':'✏️ 書く';if(mode==='pv')render();else ta.focus()}},'👁 見え方');
+  const ins=[['[pname]','👤主人公'],['\n[p]\n','改ページ'],['\n','改行'],['……','……'],['[w=300]','ウェイト'],['[shake]','揺れ'],['[v=1]','変数'],['[day]','日付'],['[slot]','時間帯'],['[money]','価値']];
+  const tbar=h('div',{class:'tb'},...ins.map(([s,l])=>h('button',{class:'btn sm'+(s==='[pname]'?' pri':''),onpointerdown:e=>e.preventDefault(),onclick:()=>insertAt(ta,s)},l)));
+  ov.append(h('div',{class:'th'},h('button',{class:'btn sm',onclick:()=>{if(ta.value===orig||confirm('変更を捨てますか？'))close(false)}},'キャンセル'),h('div',{class:'tt'},(d.name?d.name+'：':'')+'本文'),sw,h('button',{class:'btn sm pri',onclick:()=>close(true)},'完了')),ta,pv,tbar);
+  document.body.append(ov);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit()}
+  setTimeout(()=>{ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length},50)}
 function cmdForm(b,d,rr){
   const c=card(null);b.append(c);
   switch(d.t){
     case'text':{
       const f=G.faces.find(x=>x.id===d.face);
       c.append(h('div',{class:'row',style:'align-items:center'},f?thumb(f.image):null,fSel('顔グラフィック',d,'face',[['','なし'],...G.faces.map(x=>[x.id,x.name])],{on:rr})),nameField(d,rr));
-      const a=fArea('本文',d,'text',{rows:5});
-      c.append(a,h('div',{class:'bar',style:'background:none;padding:4px 0'},...[['[pname]','👤主人公の名前'],['\n[p]\n','改ページ'],['[w=300]','ウェイト'],['[shake]','揺れ'],['[v=1]','変数'],['[day]','日付'],['[slot]','時間帯'],['[money]','価値']].map(([s,l])=>h('button',{class:'btn sm'+(s==='[pname]'?' pri':''),onpointerdown:e=>e.preventDefault(),onclick:()=>insertAt(a._input,s)},l))),
+      const tb=h('div',{class:'txbox'});tb.textContent=d.text||'';tb.onclick=()=>openTextEditor(d,()=>{tb.textContent=d.text||''});
+      c.append(field('本文（タップで全画面）',tb),
         h('div',{class:'hint'},'[p] ページ送り ／ [w=ミリ秒] 待つ ／ [shake] 枠を揺らす ／ [v=番号] 変数の値 ／ [day] [slot] [money] 日付・時間帯・価値 ／ [pname] 主人公の名前。1つの「文章」= 1ウィンドウで、表情は文章ごとに選べます。「保存＋次」で続けて入力できます。'));
       if(!G.faces.length)c.append(h('div',{class:'hint'},'顔グラは「素材」タブで追加できます'));
       d.pic=d.pic||'';d.picPos=d.picPos||'C';const pc=d.pic&&d.pic!=='-'&&G.pictures.find(x=>x.id===d.pic);
@@ -886,7 +919,7 @@ function cmdForm(b,d,rr){
         fSel('立ち絵',d,'pic',[['','そのまま'],['-','消す'],...G.pictures.map(x=>[x.id,x.name])],{on:rr}),fSel('位置',d,'picPos',[['L','左'],['C','中央'],['R','右']])),
         h('div',{class:'hint'},'立ち絵を選ぶと、その位置に表示して話し手にします（他の立ち絵は少し暗く）。「そのまま」は前の状態を続けます。イベントが終わると自動で消えます'));
       c.append(h('div',{class:'row',style:'margin-top:6px'},fSel('文字の演出',d,'fx',[['','なし'],['drift','ずれ'],['shake','ふるえ'],['auto','おまかせ（強さで重ねる）']],{on:()=>{if(d.fx&&!d.fxLv)d.fxLv=3;rr()}}),d.fx?fNum('強さ（1〜5）',d,'fxLv',{min:1,max:5}):null),
-        d.fx==='auto'?h('div',{class:'hint'},'おまかせ：1 ゆらゆら → 2 ＋にじみ → 3 ＋ふるえ → 4 ＋ずれ → 5 ＋文字化け'):null);
+        ...(d.fx==='auto'?[h('div',{class:'hint'},'おまかせ：1 ゆらゆら → 2 ＋にじみ → 3 ＋ふるえ → 4 ＋ずれ → 5 ＋文字化け')]:[]));
       break}
     case'choice':
       d.options.forEach((o,i)=>{const inp=h('input',{type:'text',value:o.label,oninput:()=>{o.label=inp.value}});
