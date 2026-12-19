@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19r';
+const GAME_VER='2026-12-19s';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -685,7 +685,7 @@ skipBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation(
 const FXR={set:[],k:0,chars:[],run:false};const FXMIX={unease:['drift','ghost','shakeSoft']};const FXGL='▓▒░#*?ヲ※■□ﾇﾈ…';
 function fxSet(c){const lv=Math.max(1,Math.min(5,+c.fxLv||3)),k=lv/5;FXR.k=k;FXR.chars=[];
   FXR.set=!c.fx?[]:c.fx==='auto'?['wave','ghost','shake','drift','glitch'].slice(0,lv):(FXMIX[c.fx]||[c.fx]);if(FXR.set.length&&!FXR.run){FXR.run=true;requestAnimationFrame(fxTick)}}
-function fxAdd(s){if(!FXR.set.length){textEl.textContent+=s;return}for(const ch of s){if(ch==='\n'){textEl.append(document.createElement('br'));continue}const e=document.createElement('span');e.textContent=ch;e.style.display='inline-block';e.style.whiteSpace='pre';textEl.append(e);FXR.chars.push({el:e,c:ch,g:0,i:FXR.chars.length})}}
+function fxAdd(s){if(!FXR.set.length){textEl.textContent+=s;return}for(const ch of s){if(ch==='\n'){textEl.append(document.createElement('br'));continue}const e=document.createElement('span');e.textContent=ch;e.style.display='inline-block';e.style.whiteSpace='pre';textEl.append(e);FXR.chars.push({el:e,c:ch,g:0,i:FXR.chars.length})}if(!FXR.run){FXR.run=true;requestAnimationFrame(fxTick)}}
 function fxTick(ts){if(!FXR.set.length||!FXR.chars.length&&!msgEl.classList.contains('show')){FXR.run=false;return}const t=ts/1000,k=FXR.k,S2=FXR.set;
   for(const o of FXR.chars){if(!o.el.isConnected)continue;fxStep(o,t,S2,k)}
   requestAnimationFrame(fxTick)}
