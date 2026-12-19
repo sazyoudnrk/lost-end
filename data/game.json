@@ -945,17 +945,17 @@
          "text": "少しだけ予定が早まっただけです。それよりも役に立つかもしれないですし。",
          "pic": "muro_tired2",
          "picPos": "C",
-         "fx": "auto",
+         "fx": "unease",
          "fxLv": 3
         },
         {
          "t": "text",
          "face": "",
          "name": "ムロ",
-         "text": "ロストエンドに見つかりませんように",
+         "text": "ロストエンドに帰っても、僕の体が見つかりませんように",
          "pic": "",
          "picPos": "C",
-         "fx": "auto",
+         "fx": "unease",
          "fxLv": 3
         },
         {
