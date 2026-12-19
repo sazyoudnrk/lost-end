@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19q';
+const GAME_VER='2026-12-19r';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -693,7 +693,7 @@ function fxStep(o,t,S2,k){const i=o.i;let x=0,y=0,r=0,sh='none',op=1;
     if(S2.includes('wave'))y+=Math.sin(t*2.4+i*.55)*(1+k*4);
     if(S2.includes('drift')){x+=Math.sin(t*.9+i*1.7)*k*3;r+=Math.sin(t*1.3+i)*k*8}
     if(S2.includes('shake')&&Math.random()<.5){x+=(Math.random()-.5)*k*4;y+=(Math.random()-.5)*k*4}
-    if(S2.includes('shakeSoft')){x+=Math.sin(t*17+i*1.3)*k*1.1;y+=Math.cos(t*13+i*.7)*k*1.1}
+    if(S2.includes('shakeSoft')){if(!(o.st>t)||o.st-t>1){o.sx=(Math.random()-.5)*k*4;o.sy=(Math.random()-.5)*k*4;o.st=t+.14+Math.random()*.16}x+=o.sx;y+=o.sy}
     if(S2.includes('ghost')){const d=1+k*3+Math.sin(t*3+i*.3)*k*2;sh=`${d}px 0 0 rgba(255,255,255,${.25+k*.2}),${-d}px 0 0 rgba(255,255,255,${.12+k*.15})`;op=.85+Math.sin(t*7+i)*.15*k}
     if(S2.includes('glitch')){if(o.g>0)o.g--;else if(o.el.textContent!==o.c)o.el.textContent=o.c;else if(Math.random()<k*.012){o.el.textContent=FXGL[Math.floor(Math.random()*FXGL.length)];o.g=4+Math.floor(Math.random()*6)}}
     o.el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`;o.el.style.textShadow=sh;o.el.style.opacity=op}
