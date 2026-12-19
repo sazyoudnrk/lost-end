@@ -2101,6 +2101,16 @@
            "pic": "ninomae_normal",
            "picPos": "C",
            "text": "大丈夫？目に光が入ってないけど"
+          },
+          {
+           "t": "text",
+           "face": "",
+           "name": "",
+           "text": "頭の中で言葉が渦巻いている、光は見えない、もうダメだ",
+           "pic": "-",
+           "picPos": "C",
+           "fx": "auto",
+           "fxLv": 3
           }
          ],
          "else": [
@@ -5124,6 +5134,16 @@
            "pic": "neisa_normal",
            "picPos": "C",
            "text": "[pname]君、なんか様子が変じゃないか？"
+          },
+          {
+           "t": "text",
+           "face": "",
+           "name": "",
+           "text": "数秒前の僕が、記憶の中の両親が、頭の中を覗いてくる。",
+           "pic": "-",
+           "picPos": "C",
+           "fx": "auto",
+           "fxLv": 3
           }
          ],
          "else": [
@@ -11643,6 +11663,16 @@
            "pic": "piwora_normal",
            "picPos": "C",
            "text": "アンタ大丈夫？震えてるわよ……？"
+          },
+          {
+           "t": "text",
+           "face": "",
+           "name": "主人公",
+           "text": "ずっとずっとずっと、ダメだ。頭の中で声が聞こえる。",
+           "pic": "-",
+           "picPos": "C",
+           "fx": "auto",
+           "fxLv": 3
           }
          ],
          "else": [
