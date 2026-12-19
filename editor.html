@@ -107,7 +107,7 @@ canvas{image-rendering:pixelated}
 <body>
 <script>
 'use strict';
-const APP_VER='2026-12-19d';
+const APP_VER='2026-12-19e';
 // 新しい版が公開されていたら知らせる（ブラウザのキャッシュ対策）
 async function checkUpdate(){try{const r=await fetch('editor.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_VER='([^']+)'/);
   if(!m||m[1]===APP_VER)return;saveDraft();const b=h('div',{style:'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:300;background:#5b8cff;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;text-align:center',
@@ -928,12 +928,12 @@ function cmdForm(b,d,rr){
       c.append(h('div',{class:'row',style:'align-items:center;margin-top:6px'},pc?thumb(pc.image):null,
         fSel('立ち絵',d,'pic',[['','そのまま'],['-','消す'],...G.pictures.map(x=>[x.id,x.name])],{on:rr}),fSel('位置',d,'picPos',[['L','左'],['C','中央'],['R','右']])),
         h('div',{class:'hint'},'立ち絵を選ぶと、その位置に表示して話し手にします（他の立ち絵は少し暗く）。「そのまま」は前の状態を続けます。イベントが終わると自動で消えます'));
-      c.append(h('div',{class:'row',style:'margin-top:6px'},fSel('文字の演出',d,'fx',[['','なし'],['drift','ずれ'],['shake','ふるえ'],['auto','おまかせ（強さで重ねる）']],{on:()=>{if(d.fx&&!d.fxLv)d.fxLv=3;rr()}}),d.fx?fNum('強さ（1〜5）',d,'fxLv',{min:1,max:5}):null),
+      c.append(h('div',{class:'row',style:'margin-top:6px'},fSel('文字の演出',d,'fx',[['','なし'],['drift','ずれ'],['shake','ふるえ'],['unease','不穏（ずれ＋にじみ＋ふるえ）'],['auto','おまかせ（強さで重ねる）']],{on:()=>{if(d.fx&&!d.fxLv)d.fxLv=3;rr()}}),d.fx?fNum('強さ（1〜5）',d,'fxLv',{min:1,max:5}):null),
         ...(d.fx==='auto'?[h('div',{class:'hint'},'おまかせ：1 ゆらゆら → 2 ＋にじみ → 3 ＋ふるえ → 4 ＋ずれ → 5 ＋文字化け')]:[]));
       break}
     case'choice':
       d.options.forEach((o,i)=>{const inp=h('input',{type:'text',value:o.label,oninput:()=>{o.label=inp.value}});
-        const fxs=h('select',{style:'width:auto;flex:none',title:'文字の演出',onchange:()=>{if(fxs.value)o.fx=fxs.value;else delete o.fx}},...[['','演出なし'],['wave','ゆらゆら'],['drift','ずれ'],['shake','ふるえ'],['auto','おまかせ']].map(([v,l])=>h('option',{value:v},l)));fxs.value=o.fx||'';
+        const fxs=h('select',{style:'width:auto;flex:none',title:'文字の演出',onchange:()=>{if(fxs.value)o.fx=fxs.value;else delete o.fx}},...[['','演出なし'],['wave','ゆらゆら'],['drift','ずれ'],['shake','ふるえ'],['unease','不穏'],['auto','おまかせ']].map(([v,l])=>h('option',{value:v},l)));fxs.value=o.fx||'';
         c.append(h('div',{class:'row',style:'align-items:center;margin:5px 0'},h('span',{style:'width:18px;color:var(--mut)'},i+1),inp,fxs,btn(o.cond?'条件あり':'条件',()=>editCond(o.cond||{type:'sw',id:0,val:true},x=>{o.cond=x;rr()}),'sm'+(o.cond?' pri':'')),o.cond?btn('外す',()=>{delete o.cond;rr()},'sm'):null,o.cond?btn(o.cond2?'条件2あり':'＋条件2',()=>editCond(o.cond2||{type:'sw',id:0,val:true},x=>{o.cond2=x;rr()}),'sm'+(o.cond2?' pri':'')):null,o.cond2?btn('外す2',()=>{delete o.cond2;rr()},'sm'):null,d.options.length>1?btn('✕',()=>{if(o.cmds.length&&!confirm('この選択肢の中身も消えます'))return;d.options.splice(i,1);rr()},'sm dg'):null))});
       if(d.options.some(o=>o.cond))c.append(h('div',{class:'hint'},'条件をつけた選択肢は、条件を満たすときだけ出ます：'+d.options.filter(o=>o.cond).map(o=>`「${o.label}」→ ${condSummary(o.cond)}${o.cond2?' かつ '+condSummary(o.cond2):''}`).join('、')));
       if(d.options.length<6)c.append(btn('＋ 選択肢を追加',()=>{d.options.push({label:'選択肢'+(d.options.length+1),cmds:[]});rr()},'sm'));
