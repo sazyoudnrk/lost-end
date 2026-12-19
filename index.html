@@ -241,7 +241,7 @@ body.replay #replayTag{display:block}
 </div>
 <script>
 'use strict';
-const GAME_VER='2026-12-19s';
+const GAME_VER='2026-12-19t';
 // 公開中の版と違えば、新しい版で開き直す（ブラウザのキャッシュ対策）
 (async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/GAME_VER='([^']+)'/);
   if(m&&m[1]!==GAME_VER&&new URLSearchParams(location.search).get('v')!==m[1]){const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace('index.html?'+q)}}catch(e){}})();
@@ -404,7 +404,11 @@ function updDim(){const d=G.system&&G.system.dim,el=$('#dim');if(!el)return;if(!
 function sanityList(){return(G.variables||[]).map((n,i)=>[n,i]).filter(([n])=>n&&n.startsWith('正気度')).map(([n,i])=>[n.replace(/^正気度_?/,''),S?S.vr[i]||0:0])}
 function updDbgHud(){const el=$('#dbgHud');if(!el)return;let on=false;try{on=PREVIEW&&localStorage.getItem(NS+'dbgSan')==='1'}catch(e){}
   if(!on||!S){el.classList.add('hide');return}el.classList.remove('hide');el.textContent='正気度\n'+sanityList().map(([n,v])=>`${n} ${v}`).join('\n')}
-function updHud(){updDim();updDbgHud();const h=$('#hud'),t=S&&G.system.hud?hudText():'';h.style.display=t?'block':'none';h.textContent=t}
+// 価値が増えた時の音と振動（音は合成、振動は Android=vibrate、iPhone=スイッチ部品のハプティクス）
+let LASTM=null,hapEl=null;
+function haptic(){try{if(navigator.vibrate&&navigator.vibrate(25))return}catch(e){}try{if(!hapEl){hapEl=document.createElement('label');hapEl.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');hapEl.append(i);document.body.append(hapEl)}hapEl.click()}catch(e){}}
+function gainFx(){if(OPT.se){const a=audioCtx();if(a){const t0=a.currentTime;[[988,0],[1319,.07]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.07*OPT.se/100,t0+d+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);o.connect(g).connect(a.destination);o.start(t0+d);o.stop(t0+d+.25)})}}haptic()}
+function updHud(){if(S){if(LASTM!=null&&S.money>LASTM&&!REPLAY&&!TPV_RUN())gainFx();LASTM=S.money}updDim();updDbgHud();const h=$('#hud'),t=S&&G.system.hud?hudText():'';h.style.display=t?'block':'none';h.textContent=t}
 // 日ごとの配置：下の行ほど優先。当てはまる行がなければ「いない」
 function placement(d){const L=d.schedule;for(let i=L.length-1;i>=0;i--){const r=L[i];
   if(S.day>=(r.from||1)&&(r.to==null||r.to===''||S.day<=r.to)&&(r.slot==null||r.slot<0||r.slot===S.slot)&&(r.sw==null||r.sw<0||!!S.sw[r.sw]===(r.swv!==false))&&(r.vr==null||r.vr<0||cmpOp(S.vr[r.vr]||0,r.vop||'==',+r.vv||0)))return r.map?r:null}return null}
@@ -1026,7 +1030,7 @@ async function replayTalk(name,val){const tv=talkOf(name);if(!tv||busy)return;co
 async function useItem(it){toggleMenu(false);if(busy)return;await runEvent({page:{cmds:it.use}})}
 // 真エンドなどの解放：指定したエンディングを全部見ていれば、そのスイッチをONにする（周回をまたいで残る）
 function applyUnlock(){const U=G.system&&G.system.unlock;if(!U||!(U.sw>=0)||!S)return;const L=U.endings||[],got=gotEnds();S.sw[U.sw]=L.length>0&&L.every(id=>got.includes(id))}
-async function loadGame(){const s=localStorage.getItem(SAVEKEY);if(!s){alert('セーブデータがありません');return}S=JSON.parse(s);S=Object.assign({once:{},day:1,slot:0,money:0,buys:0,buyLimit:+G.shop.limit||1},S);if(!S.shop)S.shop=drawShop();applyUnlock();
+async function loadGame(){LASTM=null;const s=localStorage.getItem(SAVEKEY);if(!s){alert('セーブデータがありません');return}S=JSON.parse(s);S=Object.assign({once:{},day:1,slot:0,money:0,buys:0,buyLimit:+G.shop.limit||1},S);if(!S.shop)S.shop=drawShop();applyUnlock();
   // 古いセーブ：依頼中（相談〜報告）のスイッチが無ければ補う
   if(S.sw[33]==null&&(+(S.vr[16]||0)>0||S.sw[30]))S.sw[33]=true;
   toggleMenu(false);$('#title').style.display='none';await fade(1);await loadMap(S.map,S.x,S.y,S.dir);await fade(0)}
@@ -1034,7 +1038,8 @@ async function loadGame(){const s=localStorage.getItem(SAVEKEY);if(!s){alert('�
 // 見る時：https://abacus.jasoncameron.dev/get/sazyoudnrk-lost-end/starts と …/players
 function countPlay(){if(PREVIEW)return;const hit=k=>{const u=['https://abacus.jsn.cam','https://abacus.jasoncameron.dev'];(async()=>{for(const b of u){try{const c=new AbortController();setTimeout(()=>c.abort(),6000);const r=await fetch(`${b}/hit/sazyoudnrk-lost-end/${k}`,{signal:c.signal});if(r.ok)return}catch(e){}}})()};
   hit('starts');let first=false;try{first=!localStorage.getItem(NS+'counted');if(first)localStorage.setItem(NS+'counted','1')}catch(e){}if(first)hit('players')}
-async function startNew(){countPlay();
+function TPV_RUN(){return typeof TPV!=='undefined'&&TPV}
+async function startNew(){LASTM=null;countPlay();
   const p=G.player;S={map:p.map,x:p.x,y:p.y,dir:p.dir||0,sw:{},vr:{},it:{},ss:{},once:{},day:G.system.startDay||1,slot:0,money:+G.shop.startMoney||0,buys:0,buyLimit:+G.shop.limit||1};S.shop=drawShop();applyUnlock();
   for(const [k,v] of Object.entries((G.system&&G.system.varCfg)||{})){if(!v)continue;if(v.init!=null&&v.init!=='')S.vr[k]=+v.init;if(v.pick){const L=String(v.pick).split(/[,、\s]+/).filter(x=>x!=='').map(Number);if(L.length)S.vr[k]=L[Math.floor(Math.random()*L.length)]}}
   if(PREVIEW&&Q.has('map')){S.map=+Q.get('map');S.x=+Q.get('x')||0;S.y=+Q.get('y')||0}
