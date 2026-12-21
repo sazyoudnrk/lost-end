@@ -107,7 +107,7 @@ canvas{image-rendering:pixelated}
 <body>
 <script>
 'use strict';
-const APP_VER='2026-12-19e';
+const APP_VER='2026-12-21a';
 // 新しい版が公開されていたら知らせる（ブラウザのキャッシュ対策）
 async function checkUpdate(){try{const r=await fetch('editor.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_VER='([^']+)'/);
   if(!m||m[1]===APP_VER)return;saveDraft();const b=h('div',{style:'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:300;background:#5b8cff;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;text-align:center',
@@ -934,7 +934,7 @@ function cmdForm(b,d,rr){
     case'choice':
       d.options.forEach((o,i)=>{const inp=h('input',{type:'text',value:o.label,oninput:()=>{o.label=inp.value}});
         const fxs=h('select',{style:'width:auto;flex:none',title:'文字の演出',onchange:()=>{if(fxs.value)o.fx=fxs.value;else delete o.fx}},...[['','演出なし'],['wave','ゆらゆら'],['drift','ずれ'],['shake','ふるえ'],['unease','不穏'],['auto','おまかせ']].map(([v,l])=>h('option',{value:v},l)));fxs.value=o.fx||'';
-        c.append(h('div',{class:'row',style:'align-items:center;margin:5px 0'},h('span',{style:'width:18px;color:var(--mut)'},i+1),inp,fxs,btn(o.cond?'条件あり':'条件',()=>editCond(o.cond||{type:'sw',id:0,val:true},x=>{o.cond=x;rr()}),'sm'+(o.cond?' pri':'')),o.cond?btn('外す',()=>{delete o.cond;rr()},'sm'):null,o.cond?btn(o.cond2?'条件2あり':'＋条件2',()=>editCond(o.cond2||{type:'sw',id:0,val:true},x=>{o.cond2=x;rr()}),'sm'+(o.cond2?' pri':'')):null,o.cond2?btn('外す2',()=>{delete o.cond2;rr()},'sm'):null,d.options.length>1?btn('✕',()=>{if(o.cmds.length&&!confirm('この選択肢の中身も消えます'))return;d.options.splice(i,1);rr()},'sm dg'):null))});
+        c.append(h('div',{class:'row',style:'align-items:center;margin:5px 0'},h('span',{style:'width:18px;color:var(--mut)'},i+1),inp,fxs,btn(o.cond?'条件あり':'条件',()=>editCond(o.cond||{type:'sw',id:0,val:true},x=>{o.cond=x;rr()}),'sm'+(o.cond?' pri':'')),o.cond?btn('外す',()=>{delete o.cond;rr()},'sm'):null,o.cond?btn(o.cond2?'条件2あり':'＋条件2',()=>editCond(o.cond2||{type:'sw',id:0,val:true},x=>{o.cond2=x;rr()}),'sm'+(o.cond2?' pri':'')):null,o.cond2?btn('外す2',()=>{delete o.cond2;rr()},'sm'):null,btn('↑',()=>{if(i>0){d.options.splice(i-1,0,d.options.splice(i,1)[0]);rr()}},'sm'),btn('↓',()=>{if(i<d.options.length-1){d.options.splice(i+1,0,d.options.splice(i,1)[0]);rr()}},'sm'),d.options.length>1?btn('✕',()=>{if(o.cmds.length&&!confirm('この選択肢の中身も消えます'))return;d.options.splice(i,1);rr()},'sm dg'):null))});
       if(d.options.some(o=>o.cond))c.append(h('div',{class:'hint'},'条件をつけた選択肢は、条件を満たすときだけ出ます：'+d.options.filter(o=>o.cond).map(o=>`「${o.label}」→ ${condSummary(o.cond)}${o.cond2?' かつ '+condSummary(o.cond2):''}`).join('、')));
       if(d.options.length<6)c.append(btn('＋ 選択肢を追加',()=>{d.options.push({label:'選択肢'+(d.options.length+1),cmds:[]});rr()},'sm'));
       break;
@@ -942,8 +942,10 @@ function cmdForm(b,d,rr){
     case'vcase':
       d.src=d.src||'var';c.append(fSel('何で分けるか',d,'src',[['var','変数'],['day','日付（何日目）'],['slot','時間帯（0朝 1昼 2夜）']],{on:rr}),d.src==='var'?fSel('変数',d,'id',varOpts(),{num:true}):null,h('div',{class:'hint'},'値ごとに中身を分けます（例：話した回数が0・1・2…、日付が1・2・3…）'));
       d.cases.forEach((k,i)=>{const inp=h('input',{type:'number',inputmode:'numeric',value:k.val,oninput:()=>{k.val=parseInt(inp.value,10)||0}});
-        c.append(h('div',{class:'row',style:'align-items:center;margin:5px 0'},inp,h('span',{style:'flex:none;color:var(--mut)'},'のとき'),btn('✕',()=>{if(k.cmds.length&&!confirm('この中身も消えます'))return;d.cases.splice(i,1);rr()},'sm dg')))});
-      c.append(btn('＋ 値を追加',()=>{const mx=Math.max(-1,...d.cases.map(k=>+k.val));d.cases.push({val:mx+1,cmds:[]});rr()},'sm'),fChk('「それ以外のとき」を作る',d,'hasElse'));break;
+        const mv=dd=>{const j=i+dd;if(j<0||j>=d.cases.length)return;d.cases.splice(j,0,d.cases.splice(i,1)[0]);rr()};
+        c.append(h('div',{class:'row',style:'align-items:center;margin:5px 0'},inp,h('span',{style:'flex:none;color:var(--mut)'},'のとき'),btn('↑',()=>mv(-1),'sm'),btn('↓',()=>mv(1),'sm'),btn('✕',()=>{if(k.cmds.length&&!confirm('この中身も消えます'))return;d.cases.splice(i,1);rr()},'sm dg')))});
+      c.append(h('div',{class:'row',style:'gap:6px;flex-wrap:wrap'},btn('＋ 値を追加',()=>{const mx=Math.max(-1,...d.cases.map(k=>+k.val));d.cases.push({val:mx+1,cmds:[]});rr()},'sm'),btn('値の小さい順に並べる',()=>{d.cases.sort((a,b)=>+a.val-+b.val);rr()},'sm')),
+        h('div',{class:'hint'},'↑↓は一覧での並び順を変えるだけです（どれが実行されるかは「のとき」の値で決まります）'),fChk('「それ以外のとき」を作る',d,'hasElse'));break;
     case'random':
       c.append(h('div',{class:'hint'},'毎回この中から1つを選んで実行します。名前は一覧で見分けるためのメモです'));
       d.options.forEach((o,i)=>{const inp=h('input',{type:'text',value:o.label,oninput:()=>{o.label=inp.value}});
